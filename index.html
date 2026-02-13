@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>London House Prices by MSOA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <div class="page">
+    <aside class="panel left">
+      <h3>Controls</h3>
+      <div class="control-row">
+        <div>
+          <label for="startYear">Start Year</label>
+          <select id="startYear"></select>
+        </div>
+        <div>
+          <label for="endYear">End Year</label>
+          <select id="endYear"></select>
+        </div>
+      </div>
+
+      <h3 class="mt">Statistics</h3>
+      <div class="stat">
+        <div class="stat-label">Average Price Change</div>
+        <div id="avgChange" class="stat-value">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Maximum Increase</div>
+        <div id="maxIncrease" class="stat-value">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Maximum Decrease</div>
+        <div id="maxDecrease" class="stat-value">—</div>
+      </div>
+
+      <div class="hint">
+        Tip: Click an area to see detailed values for the selected years.
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <h1>London House Prices by MSOA</h1>
+        <p>Explore how house prices have changed across different areas of London over time.</p>
+        <h2 id="rangeTitle">House Price Changes</h2>
+      </header>
+      <div id="map"></div>
+    </main>
+
+    <aside class="panel right">
+      <h3>Area Details</h3>
+      <div id="areaDetails" class="details empty">
+        Click on an area in the map to see details.
+      </div>
+
+      <h3 class="mt highlight">Top Areas by Price Increase</h3>
+      <ol id="topList" class="ranklist"></ol>
+
+      <h3 class="mt highlight">Areas with Lowest Price Changes</h3>
+      <ol id="bottomList" class="ranklist"></ol>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chroma-js@2.4.2/chroma.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
